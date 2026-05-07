@@ -1,210 +1,282 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>HookLine Fishing</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <header class="hero">
-    <nav class="navbar">
-      <div class="logo">🎣 HookLine</div>
-      <div class="nav-links">
-        <a href="#species">Species</a>
-        <a href="#planner">Planner</a>
-        <a href="#gear">Gear</a>
-        <a href="#lures">Lures</a>
-        <a href="#log">Catch Log</a>
-      </div>
-      <a class="nav-btn" href="#planner">Plan Trip</a>
-    </nav>
 
-    <div class="hero-content">
-      <div class="hero-text">
-        <p class="badge">Freshwater fishing made simple</p>
-        <h1>Find better spots. Catch better fish.</h1>
-        <p class="subtitle">
-          Learn what to throw, where to cast, and how to plan a clean fishing trip
-          whether you are hitting a pond, creek, river, or lake.
-        </p>
-        <div class="hero-buttons">
-          <a href="#species" class="btn primary">Explore Species</a>
-          <a href="#gear" class="btn secondary">View Gear List</a>
-        </div>
+<header class="hero">
+  <nav class="navbar">
+    <div class="logo">🎣 HookLine</div>
 
-        <div class="stats">
-          <div><strong>12+</strong><span>Bait tips</span></div>
-          <div><strong>4</strong><span>Target fish</span></div>
-          <div><strong>24/7</strong><span>Trip planning</span></div>
-        </div>
-      </div>
+    <div class="nav-links">
+      <a href="#home-fish">Home</a>
+      <a href="#species">Species</a>
+      <a href="#planner">Planner</a>
+      <a href="#gear">Gear</a>
+      <a href="#lures">Lures</a>
+      <a href="#log">Catch Log</a>
+    </div>
 
-      <div class="hero-card">
-        <img id="featuredFishImage" src="https://images.unsplash.com/photo-1627895450998-4c0c756eeef9?auto=format&fit=crop&w=1200&q=80" alt="Featured fish" />
-        <h2 id="featuredFishName">Largemouth Bass</h2>
-        <p id="featuredFishHabitat">Warm lakes, ponds, weeds, docks</p>
+    <a class="nav-btn" href="#planner">Plan Trip</a>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="badge">Freshwater fishing made simple</p>
+
+      <h1>Find better spots. Catch better fish.</h1>
+
+      <p class="subtitle">
+        Learn what to throw, where to cast, and how to plan a clean fishing trip.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#species" class="btn primary">Explore Species</a>
+        <a href="#gear" class="btn secondary">View Gear</a>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section id="species" class="section">
-      <div class="section-top">
+    <div class="hero-card">
+      <img id="featuredFishImage"
+      src="https://images.unsplash.com/photo-1627895450998-4c0c756eeef9?auto=format&fit=crop&w=1200&q=80">
+
+      <h2 id="featuredFishName">Largemouth Bass</h2>
+      <p id="featuredFishHabitat">Warm lakes, ponds, weeds, docks</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="home-fish" class="section home-fish">
+
+  <p class="section-label">Interactive Home Page</p>
+
+  <h2>Click fish in the lake</h2>
+
+  <p class="section-subtitle">
+    Click the fish below to learn where they hide and what bait works best.
+  </p>
+
+  <div class="lake-wrap">
+
+    <div class="lake-scene">
+
+      <button class="lake-fish fish-bass" data-fish="Largemouth Bass">🐟</button>
+
+      <button class="lake-fish fish-trout" data-fish="Rainbow Trout">🐠</button>
+
+      <button class="lake-fish fish-walleye" data-fish="Walleye">🐡</button>
+
+      <button class="lake-fish fish-pike" data-fish="Northern Pike">🦈</button>
+
+      <div class="dock"></div>
+
+      <div class="lake-label">Click any fish</div>
+
+    </div>
+
+    <div class="fish-info-panel">
+
+      <p class="section-label">Selected Fish</p>
+
+      <h3 id="homeFishName">Largemouth Bass</h3>
+
+      <p id="homeFishText">
+        Bass like weeds, docks, shade, and warm shallow areas.
+      </p>
+
+      <div class="fish-meter">
+        <span>Difficulty</span>
+
         <div>
-          <p class="section-label">Species Guide</p>
-          <h2>Pick your target fish</h2>
-        </div>
-        <input id="fishSearch" type="text" placeholder="Search fish, bait, season..." />
-      </div>
-      <div id="fishGrid" class="fish-grid"></div>
-    </section>
-
-    <section id="planner" class="planner">
-      <div>
-        <p class="dark-label">Interactive Planner</p>
-        <h2>Build a quick fishing plan</h2>
-        <p>Choose your water, weather, and skill level. The site gives you a simple starting plan.</p>
-      </div>
-
-      <div class="planner-card">
-        <label>Water Type</label>
-        <select id="tripType">
-          <option>Lake</option>
-          <option>Pond</option>
-          <option>River</option>
-          <option>Creek</option>
-        </select>
-
-        <label>Weather</label>
-        <select id="weather">
-          <option>Sunny</option>
-          <option>Cloudy</option>
-          <option>Windy</option>
-          <option>Rainy</option>
-        </select>
-
-        <label>Skill Level</label>
-        <select id="skill">
-          <option>Beginner</option>
-          <option>Intermediate</option>
-          <option>Advanced</option>
-        </select>
-
-        <div class="result-box">
-          <strong>Recommended Plan</strong>
-          <p id="planResult"></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="gear" class="section centered">
-      <p class="section-label">Simple Setup</p>
-      <h2>Gear that actually helps</h2>
-      <p class="section-subtitle">You do not need a giant tackle box to start catching fish.</p>
-      <div class="gear-grid">
-        <div class="gear-card"><span>⚓</span><h3>Rod & Reel</h3><p>A 6'6"–7' medium spinning setup works for almost everything.</p></div>
-        <div class="gear-card"><span>🧵</span><h3>Line</h3><p>8–12 lb mono or braid is a good all-around choice.</p></div>
-        <div class="gear-card"><span>🪝</span><h3>Tackle</h3><p>Bring hooks, bobbers, sinkers, crankbaits, and soft plastics.</p></div>
-        <div class="gear-card"><span>🕶️</span><h3>Safety</h3><p>Polarized glasses, sunscreen, water, and a small first aid kit.</p></div>
-      </div>
-    </section>
-
-    <section class="section gallery-section">
-      <div class="gallery-main">
-        <img id="galleryImage" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80" alt="Fishing gallery" />
-      </div>
-      <div>
-        <p class="section-label">Photo Gallery</p>
-        <h2>Make the site feel alive</h2>
-        <p class="section-subtitle">Click through a clean fishing gallery.</p>
-        <div id="galleryThumbs" class="thumb-grid"></div>
-      </div>
-    </section>
-
-    <section id="lures" class="lures">
-      <div>
-        <p class="dark-label">Lure Selector</p>
-        <h2>Choose the right bait faster</h2>
-        <p>Pick water clarity and weather to get a stronger bait choice instead of guessing.</p>
-        <div class="dark-result">
-          <strong>Best Starting Choice</strong>
-          <p id="lureResult"></p>
+          <i id="homeFishMeter"></i>
         </div>
       </div>
 
-      <div class="planner-card">
-        <label>Water Clarity</label>
-        <select id="waterClarity">
-          <option>Clear</option>
-          <option>Stained</option>
-          <option>Muddy</option>
-        </select>
+      <button id="randomFishBtn" class="btn primary">
+        Pick Random Fish
+      </button>
 
-        <label>Weather</label>
-        <select id="lureWeather">
-          <option>Sunny</option>
-          <option>Cloudy</option>
-          <option>Windy</option>
-          <option>Rainy</option>
-        </select>
+    </div>
 
-        <div class="bait-grid">
-          <div>Spinnerbait</div>
-          <div>Soft Plastic</div>
-          <div>Crankbait</div>
-          <div>Topwater</div>
-        </div>
-      </div>
-    </section>
+  </div>
 
-    <section id="log" class="section log-section">
-      <div>
-        <p class="section-label">Catch Log</p>
-        <h2>Track what you caught</h2>
-        <p class="section-subtitle">Add catches right on the page. This makes the site feel like an actual fishing app.</p>
-        <input id="catchName" type="text" placeholder="Fish name, ex: Bass" />
-        <input id="catchSize" type="text" placeholder="Size, ex: 17 inches" />
-        <button id="addCatch" class="btn primary">Add Catch</button>
-      </div>
+</section>
 
-      <div id="catchList" class="catch-list">
-        <p class="empty">No catches logged yet. Add your first one.</p>
-      </div>
-    </section>
+<section id="species" class="section">
 
-    <section class="section tips-box">
-      <div>
-        <p class="section-label">Quick Tips</p>
-        <h2>Catch more with small changes</h2>
-        <p class="section-subtitle">Fishing is usually about location, timing, and presentation before expensive gear.</p>
-      </div>
-      <div class="tips-list">
-        <p><b>1</b> Fish early morning or evening when the sun is lower.</p>
-        <p><b>2</b> Match your bait size to what the fish are eating.</p>
-        <p><b>3</b> Clear water means natural colors. Muddy water means brighter or darker colors.</p>
-        <p><b>4</b> Cast near docks, weeds, rocks, drop-offs, and logs.</p>
-        <p><b>5</b> Slow down your retrieve when the water is cold.</p>
-      </div>
-    </section>
+  <div class="section-top">
 
-    <section class="section centered">
-      <p class="section-label">FAQ</p>
-      <h2>Fishing questions answered</h2>
-      <div class="faq-grid">
-        <div><h3>What is the easiest fish to start with?</h3><p>Bluegill, stocked trout, and bass are usually the easiest.</p></div>
-        <div><h3>What should I throw first?</h3><p>Start with a worm and bobber, soft plastic worm, spinnerbait, or small inline spinner.</p></div>
-        <div><h3>Do expensive rods matter?</h3><p>They help, but location and presentation matter more.</p></div>
-        <div><h3>Where should I cast?</h3><p>Cast around docks, weeds, rocks, shade, trees, current breaks, and drop-offs.</p></div>
-      </div>
-    </section>
-  </main>
+    <div>
+      <p class="section-label">Species Guide</p>
+      <h2>Pick your target fish</h2>
+    </div>
 
-  <footer>
-    <h2>Ready to hit the water?</h2>
-    <p>Plan your next fishing day with better bait, better timing, and better spots.</p>
-  </footer>
+    <input id="fishSearch" type="text" placeholder="Search fish...">
 
-  <script src="script.js"></script>
+  </div>
+
+  <div id="fishGrid" class="fish-grid"></div>
+
+</section>
+
+<section id="planner" class="planner">
+
+  <div>
+    <p class="dark-label">Interactive Planner</p>
+
+    <h2>Build a quick fishing plan</h2>
+
+    <p>Choose your water, weather, and skill level.</p>
+  </div>
+
+  <div class="planner-card">
+
+    <label>Water Type</label>
+
+    <select id="tripType">
+      <option>Lake</option>
+      <option>Pond</option>
+      <option>River</option>
+      <option>Creek</option>
+    </select>
+
+    <label>Weather</label>
+
+    <select id="weather">
+      <option>Sunny</option>
+      <option>Cloudy</option>
+      <option>Windy</option>
+      <option>Rainy</option>
+    </select>
+
+    <label>Skill Level</label>
+
+    <select id="skill">
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+
+    <div class="result-box">
+      <strong>Recommended Plan</strong>
+      <p id="planResult"></p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="gear" class="section centered">
+
+  <p class="section-label">Simple Setup</p>
+
+  <h2>Gear that actually helps</h2>
+
+  <div class="gear-grid">
+
+    <div class="gear-card">
+      <span>⚓</span>
+      <h3>Rod & Reel</h3>
+      <p>Medium spinning setups work great.</p>
+    </div>
+
+    <div class="gear-card">
+      <span>🧵</span>
+      <h3>Line</h3>
+      <p>8–12 lb mono or braid is a good all-around choice.</p>
+    </div>
+
+    <div class="gear-card">
+      <span>🪝</span>
+      <h3>Tackle</h3>
+      <p>Bring hooks, sinkers, crankbaits, and plastics.</p>
+    </div>
+
+    <div class="gear-card">
+      <span>🕶️</span>
+      <h3>Safety</h3>
+      <p>Polarized glasses and sunscreen matter.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="lures" class="lures">
+
+  <div>
+    <p class="dark-label">Lure Selector</p>
+
+    <h2>Choose the right bait faster</h2>
+
+    <div class="dark-result">
+      <strong>Best Starting Choice</strong>
+      <p id="lureResult"></p>
+    </div>
+  </div>
+
+  <div class="planner-card">
+
+    <label>Water Clarity</label>
+
+    <select id="waterClarity">
+      <option>Clear</option>
+      <option>Stained</option>
+      <option>Muddy</option>
+    </select>
+
+    <label>Weather</label>
+
+    <select id="lureWeather">
+      <option>Sunny</option>
+      <option>Cloudy</option>
+      <option>Windy</option>
+      <option>Rainy</option>
+    </select>
+
+  </div>
+
+</section>
+
+<section id="log" class="section log-section">
+
+  <div>
+
+    <p class="section-label">Catch Log</p>
+
+    <h2>Track what you caught</h2>
+
+    <input id="catchName" type="text" placeholder="Fish name">
+
+    <input id="catchSize" type="text" placeholder="Fish size">
+
+    <button id="addCatch" class="btn primary">
+      Add Catch
+    </button>
+
+  </div>
+
+  <div id="catchList" class="catch-list">
+    <p class="empty">No catches logged yet.</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <h2>Ready to hit the water?</h2>
+  <p>Plan your next fishing trip.</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
